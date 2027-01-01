@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int trap(vector<int>& nums) {
+        int n=nums.size(), cnt=0;
+        vector<int>right(n,0);
+        right[n-1]=nums[n-1];
+        for(int i=n-2; i>=0; i--){
+            right[i]=max(right[i+1],nums[i]);
+        }
+        int left=nums[0];
+        for(int i=1; i<n; i++ ){
+            left=max(left,nums[i]);
+            if(left>nums[i] && right[i]>nums[i]){
+                cnt+=min(left,right[i])-nums[i];
+            }
+        }
+        return cnt;
+    }
+};

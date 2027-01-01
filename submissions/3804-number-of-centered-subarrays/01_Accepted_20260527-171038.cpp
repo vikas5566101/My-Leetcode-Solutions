@@ -1,0 +1,16 @@
+class Solution {
+public:
+    int centeredSubarrays(vector<int>& nums) {
+        int n=nums.size(), cnt=0;
+        for(int i=0; i<n; i++){
+            unordered_map<int,int>mp;
+            int sum=0;
+            for(int j=i; j<n; j++){
+                sum+=nums[j];
+                mp[nums[j]]++;
+                if(mp.find(sum)!=mp.end()) cnt++;
+            }
+        }
+        return cnt;
+    }
+};
